@@ -1,14 +1,15 @@
-/* Application externe NumWorks : génère du texte avec le mini modèle.
- * OK   : (re)générer un texte
+/* Application externe NumWorks : gÃ©nÃ¨re du texte avec le mini modÃ¨le.
+ * OK   : (re)gÃ©nÃ©rer un texte
  * Back : quitter
- * À placer dans le dossier src/ du projet epsilon-sample-app-c (remplace son main.c). */
+ * Ã€ placer dans le dossier src/ du projet epsilon-sample-app-c (remplace son main.c). */
+#include <stdbool.h>
 #include "eadk.h"
 #include "nwllm.c"   /* inclus directement : pas besoin de modifier le Makefile */
 
 const char eadk_app_name[] __attribute__((section(".rodata.eadk_app_name"))) = "TinyLLM";
 const uint32_t eadk_api_level __attribute__((section(".rodata.eadk_api_level"))) = 0;
 
-#define COLS 44          /* caractères par ligne (petite police 7 px) */
+#define COLS 44          /* caractÃ¨res par ligne (petite police 7 px) */
 #define LINE_H 14
 #define TOP 30
 
@@ -42,7 +43,7 @@ static void generate(uint32_t *rng) {
 }
 
 int main(int argc, char *argv[]) {
-    uint32_t rng = eadk_random() | 1;     /* xorshift ne doit pas démarrer à 0 */
+    uint32_t rng = eadk_random() | 1;     /* xorshift ne doit pas dÃ©marrer Ã  0 */
     generate(&rng);
 
     while (true) {
