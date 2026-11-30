@@ -17,11 +17,11 @@ jobs:
       - name: Copier nos fichiers
         run: |
           cp main.c nwllm.c nwllm.h model.h template/src/
-          if [ ! -f template/src/eadk.h ]; then cp "$(find template -name eadk.h | head -1)" template/src/; fi
-          ls -R template | head -50
+          sed -i 's/nwlink@0.0.16/nwlink@latest/' template/Makefile
+          ls -la template/src
       - name: Compiler
         run: cd template && make build
       - uses: actions/upload-artifact@v4
         with:
           name: tinyllm-nwa
-          path: template/output/
+          path: template/output/app.nwa
